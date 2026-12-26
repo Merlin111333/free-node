@@ -2309,9 +2309,11 @@ proxy-groups:
   - REJECT
   - DIRECT
 rules:
-- GEOSITE,category-ads-all,⛔ 广告拦截
+- DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+- DOMAIN-SUFFIX,xhscdn.com,DIRECT
 - GEOSITE,cn,DIRECT
 - GEOIP,CN,DIRECT
+- GEOSITE,category-ads-all,⛔ 广告拦截
 - MATCH,🐟 漏网之鱼
 sniffer:
   enable: true
