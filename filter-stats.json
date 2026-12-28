@@ -1,0 +1,12 @@
+{
+  "total": 1779,
+  "per_site_passed": {
+    "google": 1419,
+    "youtube": 1409,
+    "chatgpt": 1409,
+    "x": 1404
+  },
+  "kept": 1560,
+  "source_tested_exempt": 160,
+  "updated_at": "2026-12-28 03:14:50"
+}
