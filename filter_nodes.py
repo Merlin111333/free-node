@@ -75,7 +75,24 @@ def main():
             except Exception:
                 return i, None
 
-        alive = list(range(len(proxies)))
+        # 源头实测豁免：haiwanai 每日实测筛选，其节点直接保留不复测
+    exempt = set()
+    try:
+        req = urllib.request.Request(
+            "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml",
+            headers={"User-Agent": "muse"})
+        src = yaml.safe_load(urllib.request.urlopen(req, timeout=30))
+        def key(q):
+            return (q.get("type"), str(q.get("server", "")).lower(),
+                    q.get("port"), str(q.get("uuid", "")),
+                    str(q.get("password", "")))
+        tested = {key(q) for q in src.get("proxies", [])}
+        exempt = {i for i, q in enumerate(proxies) if key(q) in tested}
+        print(f"haiwanai source-tested exempt: {len(exempt)}", flush=True)
+    except Exception as e:
+        print("haiwanai fetch failed, no exemption:", e, flush=True)
+
+    alive = [i for i in range(len(proxies)) if i not in exempt]
         per_site = {}
         delays = {}
         for site, url in SITES:
@@ -107,6 +124,7 @@ def main():
 
     if not alive:
         raise SystemExit("no nodes passed, keep old clash.yaml")
+    alive = sorted(exempt) + alive
     alive.sort(key=lambda i: delays.get(i) or 99999)
     keep = [proxies[i] for i in alive]
     keep_names = {p["name"] for p in keep}
@@ -125,7 +143,7 @@ def main():
     open(os.path.join(BASE, "clash.yaml"), "w").write(
         yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False))
     stats = {"total": len(proxies), "per_site_passed": per_site,
-             "kept": len(keep),
+             "kept": len(keep), "source_tested_exempt": len(exempt),
              "updated_at": time.strftime("%Y-%m-%d %H:%M:%S")}
     open(os.path.join(BASE, "filter-stats.json"), "w").write(
         json.dumps(stats, ensure_ascii=False, indent=2))
