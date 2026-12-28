@@ -1,0 +1,44 @@
+name: filter-nodes
+on:
+  workflow_dispatch:
+  push:
+    paths: ["clash.yaml"]
+  schedule:
+    - cron: "40 15 * * 0"
+permissions:
+  contents: write
+concurrency:
+  group: filter-nodes
+  cancel-in-progress: true
+jobs:
+  filter:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps and mihomo
+        run: |
+          pip install pyyaml
+          curl -sL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz
+          gzip -d mihomo.gz && chmod +x mihomo
+      - name: Filter nodes (Google/YouTube/ChatGPT/X)
+        env:
+          MIHOMO_BIN: ./mihomo
+          FILTER_CONCURRENCY: "50"
+          FILTER_TIMEOUT_MS: "6000"
+          https_proxy: ""
+          HTTPS_PROXY: ""
+        run: python3 filter_nodes.py
+      - name: Commit filtered clash.yaml
+        run: |
+          rm -f mihomo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add clash.yaml filter-stats.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "filter: keep nodes passing Google/YouTube/ChatGPT/X [skip ci]"
+          git push
