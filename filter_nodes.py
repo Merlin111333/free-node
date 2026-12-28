@@ -25,8 +25,8 @@ SITES = [
     ("chatgpt", "https://chatgpt.com/favicon.ico"),
     ("x", "https://x.com/favicon.ico"),
 ]
-TIMEOUT_MS = int(os.environ.get("FILTER_TIMEOUT_MS","8000"))
-CONCURRENCY = int(os.environ.get("FILTER_CONCURRENCY","30"))
+TIMEOUT_MS = 4000
+CONCURRENCY = 150
 
 
 def main():
@@ -95,24 +95,48 @@ def main():
         alive = [i for i in range(len(proxies)) if i not in exempt]
         per_site = {}
         delays = {}
-        for site, url in SITES:
+
+        def run_round(tasks, conc):
+            with ThreadPoolExecutor(conc) as ex:
+                return dict(ex.map(delay, tasks))
+
+        # 阶段1：Google 先行淘汰死节点（generate_204 最快），高并发+短超时
+        g_url = dict(SITES)["google"]
+        res = run_round([(i, g_url) for i in alive], CONCURRENCY)
+        passed = [i for i in alive if res.get(i)]
+        failed = [i for i in alive if not res.get(i)]
+        if failed:  # 重试也用高并发，避免低并发重试成为瓶颈
+            retry = run_round([(i, g_url) for i in failed], CONCURRENCY)
+            passed += [i for i in failed if retry.get(i)]
+            res.update({i: d for i, d in retry.items() if d})
+        per_site["google"] = len(passed)
+        delays = {i: res[i] for i in passed}
+        print(f"google: {len(passed)}/{len(alive)} passed", flush=True)
+        alive = sorted(passed)
+
+        # 阶段2：存活节点对其余三站并行检测（任务级并行，不再逐站串行）
+        rest = [(s, u) for s, u in SITES if s != "google"]
+        if alive and rest:
+            tasks = [(i, u) for i in alive for _, u in rest]
+            # delay() 返回 (i, delay)，多站同 i 会互相覆盖，改用带站点的包装
+            def delay_site(args):
+                i, site, url = args
+                _, d = delay((i, url))
+                return (i, site), d
             with ThreadPoolExecutor(CONCURRENCY) as ex:
-                res = dict(ex.map(delay, [(i, url) for i in alive]))
-            passed = [i for i in alive if res.get(i)]
-            # 失败的低并发重试一次，减少误杀
-            failed = [i for i in alive if not res.get(i)]
-            if failed:
-                with ThreadPoolExecutor(10) as ex:
-                    retry = dict(ex.map(delay, [(i, url) for i in failed]))
-                passed += [i for i in failed if retry.get(i)]
-                res.update({i: d for i, d in retry.items() if d})
-            per_site[site] = len(passed)
-            if site == "google":
-                delays = {i: res[i] for i in passed}
-            print(f"{site}: {len(passed)}/{len(alive)} passed", flush=True)
-            alive = sorted(passed)
-            if not alive:
-                break
+                res2 = dict(ex.map(delay_site,
+                                   [(i, s, u) for i in alive for s, u in rest]))
+            miss = [(i, s, u) for i in alive for s, u in rest
+                    if not res2.get((i, s))]
+            if miss:
+                with ThreadPoolExecutor(CONCURRENCY) as ex:
+                    retry2 = dict(ex.map(delay_site, miss))
+                res2.update({k: v for k, v in retry2.items() if v})
+            for s, _ in rest:
+                per_site[s] = sum(1 for i in alive if res2.get((i, s)))
+                print(f"{s}: {per_site[s]}/{len(alive)} passed", flush=True)
+            alive = [i for i in alive
+                     if all(res2.get((i, s)) for s, _ in rest)]
     finally:
         proc.terminate()
         try:
