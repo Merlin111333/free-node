@@ -8,5 +8,9 @@
   },
   "kept": 1560,
   "source_tested_exempt": 160,
-  "updated_at": "2026-12-28 03:14:50"
+  "updated_at": "2026-12-28 03:14:50",
+  "domestic_tested_endpoints": 1393,
+  "domestic_reachable_endpoints": 219,
+  "domestic_kept_nodes": 385,
+  "domestic_method": "itdog batch_tcping Shanghai telecom/unicom/mobile, any carrier reachable; UDP nodes kept untested"
 }
