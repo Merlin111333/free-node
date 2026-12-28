@@ -30,7 +30,6 @@ jobs:
           MIHOMO_BIN: ./mihomo
           FILTER_CONCURRENCY: "50"
           FILTER_TIMEOUT_MS: "6000"
-          https_proxy: ""
           HTTPS_PROXY: ""
         run: python3 filter_nodes.py
       - name: Commit filtered clash.yaml
