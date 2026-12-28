@@ -13,5 +13,5 @@
   "domestic_reachable_endpoints": 219,
   "domestic_kept_nodes": 385,
   "domestic_method": "itdog batch_tcping Shanghai telecom/unicom/mobile, any carrier reachable; UDP nodes kept untested",
-  "domestic_note": "probe filter reverted per user: Brazil nodes worked for user despite probe timeouts; all 1560 restored, domestic-reachable 385 listed first"
+  "domestic_note": "itdog domestic pre-filter adopted as standard 2026-12-28; user verified Brazil nodes indeed dead"
 }
