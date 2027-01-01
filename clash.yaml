@@ -7192,21 +7192,13 @@ proxy-groups:
   - 🌐 其他地区
   - 🇲🇽 墨西哥
   - 🇮🇩 印度尼西亚
-  - 🇪🇸 西班牙
   - 🇹🇼 台湾
-  - 🇦🇪 阿联酋
   - 🇸🇪 瑞典
   - 🇵🇱 波兰
   - 🇵🇭 菲律宾
-  - 🇱🇰 斯里兰卡
   - 🇧🇷 巴西
-  - 🇺🇦 乌克兰
   - 🇦🇺 澳大利亚
-  - 🇲🇾 马来西亚
   - 🇻🇳 越南
-  - 🇨🇭 瑞士
-  - 🇮🇪 爱尔兰
-  - 🇳🇵 尼泊尔
   - 🇮🇳 印度
   - 🇰🇭 柬埔寨
   - 🇮🇱 以色列
@@ -7214,28 +7206,15 @@ proxy-groups:
   - 🇧🇪 比利时
   - 🇷🇺 俄罗斯
   - 🇰🇿 哈萨克斯坦
-  - 🇦🇹 奥地利
   - 🇨🇿 捷克
   - 🇬🇷 希腊
   - 🇳🇬 尼日利亚
-  - 🇮🇸 冰岛
-  - 🇲🇩 摩尔多瓦
   - 🇨🇳 中国
-  - 🇪🇪 爱沙尼亚
-  - 🇿🇦 南非
-  - 🇳🇿 新西兰
-  - 🇵🇹 葡萄牙
-  - 🇸🇦 沙特
   - 🇪🇨 厄瓜多尔
-  - 🇮🇷 伊朗
-  - 🇱🇻 拉脱维亚
-  - 🇦🇱 阿尔巴尼亚
-  - 🇳🇴 挪威
   - 🇲🇰 北马其顿
   - 🇹🇷 土耳其
   - 🇨🇱 智利
   - 🇱🇺 卢森堡
-  - 🇨🇴 哥伦比亚
 - name: 🇺🇸 美国
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -7847,12 +7826,6 @@ proxy-groups:
   - 🇮🇩 印度尼西亚 HTTP-3
   - 🇮🇩 印度尼西亚 HTTP-12
   - 🇮🇩 印度尼西亚 SOCKS5-13
-- name: 🇪🇸 西班牙
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇹🇼 台湾
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -7863,12 +7836,6 @@ proxy-groups:
   - 🇹🇼 台湾 TROJAN-2
   - 🇹🇼 台湾 HYSTERIA2-8
   - 🇹🇼 台湾 HTTP-9
-- name: 🇦🇪 阿联酋
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇸🇪 瑞典
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -7895,12 +7862,6 @@ proxy-groups:
   tolerance: 50
   proxies:
   - 🇵🇭 菲律宾 SOCKS5-1
-- name: 🇱🇰 斯里兰卡
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇧🇷 巴西
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -7909,12 +7870,6 @@ proxy-groups:
   proxies:
   - 🇧🇷 巴西 HYSTERIA2-1
   - 🇧🇷 巴西 HYSTERIA2-2
-- name: 🇺🇦 乌克兰
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇦🇺 澳大利亚
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -7922,12 +7877,6 @@ proxy-groups:
   tolerance: 50
   proxies:
   - 🇦🇺 澳大利亚 HTTP-3
-- name: 🇲🇾 马来西亚
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇻🇳 越南
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -7938,24 +7887,6 @@ proxy-groups:
   - 🇻🇳 越南 HTTP-3
   - 🇻🇳 越南 SOCKS5-4
   - 🇻🇳 越南 SOCKS5-5
-- name: 🇨🇭 瑞士
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇮🇪 爱尔兰
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇳🇵 尼泊尔
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇮🇳 印度
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -8007,12 +7938,6 @@ proxy-groups:
   proxies:
   - 🇰🇿 哈萨克斯坦 HYSTERIA2-1
   - 🇰🇿 哈萨克斯坦 VLESS-2
-- name: 🇦🇹 奥地利
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇨🇿 捷克
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -8035,18 +7960,6 @@ proxy-groups:
   tolerance: 50
   proxies:
   - 🇳🇬 尼日利亚 HYSTERIA2-1
-- name: 🇮🇸 冰岛
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇲🇩 摩尔多瓦
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇨🇳 中国
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -8054,36 +7967,6 @@ proxy-groups:
   tolerance: 50
   proxies:
   - 🇨🇳 中国 VMESS-2
-- name: 🇪🇪 爱沙尼亚
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇿🇦 南非
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇳🇿 新西兰
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇵🇹 葡萄牙
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇸🇦 沙特
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇪🇨 厄瓜多尔
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -8091,30 +7974,6 @@ proxy-groups:
   tolerance: 50
   proxies:
   - 🇪🇨 厄瓜多尔 HTTP-1
-- name: 🇮🇷 伊朗
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇱🇻 拉脱维亚
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇦🇱 阿尔巴尼亚
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
-- name: 🇳🇴 挪威
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🇲🇰 北马其顿
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -8143,12 +8002,6 @@ proxy-groups:
   tolerance: 50
   proxies:
   - 🇱🇺 卢森堡 HTTP-1
-- name: 🇨🇴 哥伦比亚
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies: []
 - name: 🌐 突破锁区
   type: select
   proxies:
