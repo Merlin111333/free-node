@@ -1,17 +1,12 @@
 {
-  "total": 1779,
-  "per_site_passed": {
-    "google": 1419,
-    "youtube": 1409,
-    "chatgpt": 1409,
-    "x": 1404
-  },
-  "kept": 1560,
-  "source_tested_exempt": 160,
-  "updated_at": "2026-12-28 03:14:50",
-  "domestic_tested_endpoints": 1393,
-  "domestic_reachable_endpoints": 219,
-  "domestic_kept_nodes": 385,
-  "domestic_method": "itdog batch_tcping Shanghai telecom/unicom/mobile, any carrier reachable; UDP nodes kept untested",
-  "domestic_note": "itdog domestic pre-filter adopted as standard 2026-12-28; user verified Brazil nodes indeed dead"
+  "total": 1919,
+  "overseas_filter": "skipped 2027-01-01: filter-nodes #6 failed, overseas filtering optional per user instruction",
+  "kept": 553,
+  "updated_at": "2027-01-01 21:28 CST",
+  "domestic_tested_endpoints": 1684,
+  "domestic_reachable_endpoints": 322,
+  "domestic_kept_nodes": 553,
+  "domestic_method": "itdog batch_tcping Shanghai telecom/unicom/mobile home broadband, any carrier reachable; UDP and IPv6 nodes kept untested",
+  "domestic_batches": {"batch-00": 80, "batch-01": 47, "batch-02": 33, "batch-03": 61, "batch-04": 15, "batch-05": 21, "batch-06": 65},
+  "cloudflare_subscription": "https://free-node-sub.merlin-nodes.workers.dev/ written and verified identical 2027-01-01 21:28 CST"
 }
