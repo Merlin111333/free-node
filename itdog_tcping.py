@@ -91,13 +91,22 @@ class Itdog:
     def resolve_nodes(self, wanted=DEFAULT_NODES):
         code, d = self.req("GET", f"/api/public/tools/{TOOL}/page-data?with_top_notice=1", identity=False)
         nodes = (d.get("data") or {}).get("page", {}).get("nodes", [])
+        if code != 200 or not nodes:
+            msg = str(d.get("message") or "")[:160]
+            raise RuntimeError(f"page-data 失败 HTTP {code} nodes={len(nodes)}: {msg!r} "
+                               f"(403+Just a moment = Cloudflare 环境拦截，未到验证码环节)")
         out = []
         for name, line in wanted:
             hit = next((n for n in nodes if n["name"] == name and str(n["line"]) == line), None)
             if not hit:  # 名称轮换时退化为同线路任一上海家庭节点
                 hit = next((n for n in nodes if "上海" in n["name"] and str(n["line"]) == line
                             and n.get("type") == 1), None)
-            if not hit: raise RuntimeError(f"监测点未找到: {name} line={line}")
+            if not hit:  # 再退化为同线路任一家庭节点（实测用，正式筛选仍优先上海）
+                hit = next((n for n in nodes if str(n["line"]) == line
+                            and n.get("type") == 1), None)
+            if not hit:
+                avail = [(n.get("name"), n.get("line"), n.get("type")) for n in nodes[:20]]
+                raise RuntimeError(f"监测点未找到: {name} line={line}，共{len(nodes)}个，前20={avail}")
             out.append(hit)
         return out
 
