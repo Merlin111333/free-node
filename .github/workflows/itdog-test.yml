@@ -1,0 +1,42 @@
+name: itdog-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  itdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: runner egress info
+        run: curl -s --max-time 10 https://ipinfo.io/json || true
+      - name: install requests
+        run: pip install -q requests
+      - name: run itdog batch_tcping small batch
+        run: |
+          cat > endpoints.txt <<'EOF'
+          www.qq.com:443
+          www.baidu.com:443
+          172.64.68.89:443
+          1.1.1.1:443
+          8.8.8.8:53
+          151.244.213.18:19999
+          162.251.61.46:19999
+          51.81.87.73:59999
+          129.153.220.80:443
+          45.61.188.134:443
+          EOF
+          set +e
+          start=$(date +%s)
+          python3 itdog_tcping.py endpoints.txt -o reachable.txt --state itdog-state.json
+          code=$?
+          echo "FIRST_RUN_EXIT=$code elapsed=$(( $(date +%s) - start ))s"
+          if [ "$code" = "3" ]; then
+            echo "captcha required; submitting one dummy-points check to distinguish environment rejection from wrong-answer rejection"
+            python3 itdog_tcping.py endpoints.txt -o reachable.txt --state itdog-state.json --captcha-points "10,10;20,20"
+            echo "CAPTCHA_CHECK_EXIT=$? elapsed=$(( $(date +%s) - start ))s"
+          fi
+          echo "--- reachable.txt ---"
+          cat reachable.txt 2>/dev/null || echo "(none)"
+          exit 0
