@@ -23,7 +23,7 @@ proxies:
   type: ss
   server: www.v2nodes.com
   port: 443
-  cipher: chacha20-poly1305
+  cipher: chacha20-ietf-poly1305
   password: www.v2nodes.com
   udp: true
 - name: 🇺🇸 美国 VLESS-8
