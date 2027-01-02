@@ -1,0 +1,507 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: true
+external-controller: 127.0.0.1:9090
+dns:
+  enable: true
+  enhanced-mode: redir-host
+  listen: :1053
+  ipv6: true
+  nameserver: [223.5.5.5, 119.29.29.29, 114.114.114.114]
+  fallback: [8.8.8.8, 1.1.1.1]
+  nameserver-policy:
+    geosite:googlefcm: https://doh.pub/dns-query
+sniffer:
+  enable: true
+  skip-domain: [Mijia Cloud, dlg.io.mi.com, +.apple.com]
+  sniff:
+    HTTP: {override-destination: true}
+proxies:
+- {name: ☁️ CF优选-1, server: 104.16.205.144, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-2, server: 104.16.218.154, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-3, server: 104.16.218.60, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-4, server: 104.16.254.42, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-5, server: 104.17.126.172, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-6, server: 104.17.132.71, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-7, server: 104.17.137.119, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-8, server: 104.17.138.247, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-9, server: 104.17.140.237, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-10, server: 104.17.17.226, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-11, server: 104.17.180.5, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-12, server: 104.17.182.77, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-13, server: 104.17.21.209, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-14, server: 104.17.219.167, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-15, server: 104.17.223.186, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-16, server: 104.17.59.32, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-17, server: 104.17.62.34, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-18, server: 104.18.33.111, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-19, server: 104.18.38.27, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-20, server: 104.18.39.238, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-21, server: 104.18.42.134, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-22, server: 104.18.42.145, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-23, server: 104.18.42.187, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-24, server: 104.18.42.203, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-25, server: 104.18.45.111, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-26, server: 104.18.47.239, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-27, server: 104.19.146.12, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-28, server: 104.19.151.160, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-29, server: 104.19.17.146, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-30, server: 104.19.2.249, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-31, server: 104.19.39.140, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-32, server: 104.19.39.171, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-33, server: 104.19.39.228, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-34, server: 104.19.39.96, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-35, server: 104.19.42.152, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-36, server: 104.19.46.201, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-37, server: 104.19.46.206, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-38, server: 104.19.46.222, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-39, server: 104.19.57.7, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-40, server: 104.19.58.118, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-41, server: 104.19.58.184, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-42, server: 104.19.59.117, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-43, server: 104.19.59.171, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-44, server: 104.19.59.191, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-45, server: 104.19.59.39, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-46, server: 104.19.59.41, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-47, server: 104.20.30.222, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-48, server: 104.26.1.10, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-49, server: 108.162.198.67, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-50, server: 141.101.113.60, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-51, server: 162.159.148.150, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-52, server: 162.159.152.49, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-53, server: 162.159.152.67, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-54, server: 162.159.38.80, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-55, server: 162.159.38.98, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-56, server: 162.159.44.39, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-57, server: 172.64.146.114, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-58, server: 172.64.146.134, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-59, server: 172.64.146.52, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-60, server: 172.64.151.251, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-61, server: 172.64.154.238, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-62, server: 172.64.154.247, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-63, server: 172.64.154.50, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-64, server: 172.64.229.101, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-65, server: 172.64.229.224, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-66, server: 172.64.67.50, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-67, server: 172.66.129.112, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-68, server: 172.66.129.140, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-69, server: 172.66.129.197, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-70, server: 172.66.129.31, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-71, server: 172.66.2.67, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-72, server: 172.66.208.81, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-73, server: 172.66.208.90, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-74, server: 172.66.3.189, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-75, server: 172.66.3.224, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-76, server: 172.66.3.244, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-77, server: 172.67.154.199, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-78, server: 172.67.154.245, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-79, server: 172.67.156.115, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-80, server: 172.67.163.109, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-81, server: 172.67.163.236, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-82, server: 172.67.163.28, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-83, server: 172.67.251.136, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-84, server: 8.35.211.184, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-85, server: 8.35.211.213, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-86, server: 8.39.125.245, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-87, server: 8.39.125.28, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-88, server: 8.39.125.53, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+- {name: ☁️ CF优选-89, server: 8.39.125.71, port: 443, type: vless, uuid: 378a25ac-f846-4620-8d0e-743608dcd4e1, tls: true, skip-cert-verify: false, servername: node.merlinnode.ccwu.cc, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: node.merlinnode.ccwu.cc}}, ech-opts: {enable: true, query-server-name: cloudflare-ech.com}}
+
+proxy-groups:
+- name: 🚀 选择代理
+  type: select
+  proxies:
+  - ♻️ 自动选择
+  - 👆 手动选择
+  - ⚡ 延迟最低
+  - DIRECT
+  - ☁️ CF优选-1
+  - ☁️ CF优选-2
+  - ☁️ CF优选-3
+  - ☁️ CF优选-4
+  - ☁️ CF优选-5
+  - ☁️ CF优选-6
+  - ☁️ CF优选-7
+  - ☁️ CF优选-8
+  - ☁️ CF优选-9
+  - ☁️ CF优选-10
+  - ☁️ CF优选-11
+  - ☁️ CF优选-12
+  - ☁️ CF优选-13
+  - ☁️ CF优选-14
+  - ☁️ CF优选-15
+  - ☁️ CF优选-16
+  - ☁️ CF优选-17
+  - ☁️ CF优选-18
+  - ☁️ CF优选-19
+  - ☁️ CF优选-20
+  - ☁️ CF优选-21
+  - ☁️ CF优选-22
+  - ☁️ CF优选-23
+  - ☁️ CF优选-24
+  - ☁️ CF优选-25
+  - ☁️ CF优选-26
+  - ☁️ CF优选-27
+  - ☁️ CF优选-28
+  - ☁️ CF优选-29
+  - ☁️ CF优选-30
+  - ☁️ CF优选-31
+  - ☁️ CF优选-32
+  - ☁️ CF优选-33
+  - ☁️ CF优选-34
+  - ☁️ CF优选-35
+  - ☁️ CF优选-36
+  - ☁️ CF优选-37
+  - ☁️ CF优选-38
+  - ☁️ CF优选-39
+  - ☁️ CF优选-40
+  - ☁️ CF优选-41
+  - ☁️ CF优选-42
+  - ☁️ CF优选-43
+  - ☁️ CF优选-44
+  - ☁️ CF优选-45
+  - ☁️ CF优选-46
+  - ☁️ CF优选-47
+  - ☁️ CF优选-48
+  - ☁️ CF优选-49
+  - ☁️ CF优选-50
+  - ☁️ CF优选-51
+  - ☁️ CF优选-52
+  - ☁️ CF优选-53
+  - ☁️ CF优选-54
+  - ☁️ CF优选-55
+  - ☁️ CF优选-56
+  - ☁️ CF优选-57
+  - ☁️ CF优选-58
+  - ☁️ CF优选-59
+  - ☁️ CF优选-60
+  - ☁️ CF优选-61
+  - ☁️ CF优选-62
+  - ☁️ CF优选-63
+  - ☁️ CF优选-64
+  - ☁️ CF优选-65
+  - ☁️ CF优选-66
+  - ☁️ CF优选-67
+  - ☁️ CF优选-68
+  - ☁️ CF优选-69
+  - ☁️ CF优选-70
+  - ☁️ CF优选-71
+  - ☁️ CF优选-72
+  - ☁️ CF优选-73
+  - ☁️ CF优选-74
+  - ☁️ CF优选-75
+  - ☁️ CF优选-76
+  - ☁️ CF优选-77
+  - ☁️ CF优选-78
+  - ☁️ CF优选-79
+  - ☁️ CF优选-80
+  - ☁️ CF优选-81
+  - ☁️ CF优选-82
+  - ☁️ CF优选-83
+  - ☁️ CF优选-84
+  - ☁️ CF优选-85
+  - ☁️ CF优选-86
+  - ☁️ CF优选-87
+  - ☁️ CF优选-88
+  - ☁️ CF优选-89
+- name: ♻️ 自动选择
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - ☁️ CF优选-1
+  - ☁️ CF优选-2
+  - ☁️ CF优选-3
+  - ☁️ CF优选-4
+  - ☁️ CF优选-5
+  - ☁️ CF优选-6
+  - ☁️ CF优选-7
+  - ☁️ CF优选-8
+  - ☁️ CF优选-9
+  - ☁️ CF优选-10
+  - ☁️ CF优选-11
+  - ☁️ CF优选-12
+  - ☁️ CF优选-13
+  - ☁️ CF优选-14
+  - ☁️ CF优选-15
+  - ☁️ CF优选-16
+  - ☁️ CF优选-17
+  - ☁️ CF优选-18
+  - ☁️ CF优选-19
+  - ☁️ CF优选-20
+  - ☁️ CF优选-21
+  - ☁️ CF优选-22
+  - ☁️ CF优选-23
+  - ☁️ CF优选-24
+  - ☁️ CF优选-25
+  - ☁️ CF优选-26
+  - ☁️ CF优选-27
+  - ☁️ CF优选-28
+  - ☁️ CF优选-29
+  - ☁️ CF优选-30
+  - ☁️ CF优选-31
+  - ☁️ CF优选-32
+  - ☁️ CF优选-33
+  - ☁️ CF优选-34
+  - ☁️ CF优选-35
+  - ☁️ CF优选-36
+  - ☁️ CF优选-37
+  - ☁️ CF优选-38
+  - ☁️ CF优选-39
+  - ☁️ CF优选-40
+  - ☁️ CF优选-41
+  - ☁️ CF优选-42
+  - ☁️ CF优选-43
+  - ☁️ CF优选-44
+  - ☁️ CF优选-45
+  - ☁️ CF优选-46
+  - ☁️ CF优选-47
+  - ☁️ CF优选-48
+  - ☁️ CF优选-49
+  - ☁️ CF优选-50
+  - ☁️ CF优选-51
+  - ☁️ CF优选-52
+  - ☁️ CF优选-53
+  - ☁️ CF优选-54
+  - ☁️ CF优选-55
+  - ☁️ CF优选-56
+  - ☁️ CF优选-57
+  - ☁️ CF优选-58
+  - ☁️ CF优选-59
+  - ☁️ CF优选-60
+  - ☁️ CF优选-61
+  - ☁️ CF优选-62
+  - ☁️ CF优选-63
+  - ☁️ CF优选-64
+  - ☁️ CF优选-65
+  - ☁️ CF优选-66
+  - ☁️ CF优选-67
+  - ☁️ CF优选-68
+  - ☁️ CF优选-69
+  - ☁️ CF优选-70
+  - ☁️ CF优选-71
+  - ☁️ CF优选-72
+  - ☁️ CF优选-73
+  - ☁️ CF优选-74
+  - ☁️ CF优选-75
+  - ☁️ CF优选-76
+  - ☁️ CF优选-77
+  - ☁️ CF优选-78
+  - ☁️ CF优选-79
+  - ☁️ CF优选-80
+  - ☁️ CF优选-81
+  - ☁️ CF优选-82
+  - ☁️ CF优选-83
+  - ☁️ CF优选-84
+  - ☁️ CF优选-85
+  - ☁️ CF优选-86
+  - ☁️ CF优选-87
+  - ☁️ CF优选-88
+  - ☁️ CF优选-89
+- name: ⚡ 延迟最低
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 0
+  proxies:
+  - ☁️ CF优选-1
+  - ☁️ CF优选-2
+  - ☁️ CF优选-3
+  - ☁️ CF优选-4
+  - ☁️ CF优选-5
+  - ☁️ CF优选-6
+  - ☁️ CF优选-7
+  - ☁️ CF优选-8
+  - ☁️ CF优选-9
+  - ☁️ CF优选-10
+  - ☁️ CF优选-11
+  - ☁️ CF优选-12
+  - ☁️ CF优选-13
+  - ☁️ CF优选-14
+  - ☁️ CF优选-15
+  - ☁️ CF优选-16
+  - ☁️ CF优选-17
+  - ☁️ CF优选-18
+  - ☁️ CF优选-19
+  - ☁️ CF优选-20
+  - ☁️ CF优选-21
+  - ☁️ CF优选-22
+  - ☁️ CF优选-23
+  - ☁️ CF优选-24
+  - ☁️ CF优选-25
+  - ☁️ CF优选-26
+  - ☁️ CF优选-27
+  - ☁️ CF优选-28
+  - ☁️ CF优选-29
+  - ☁️ CF优选-30
+  - ☁️ CF优选-31
+  - ☁️ CF优选-32
+  - ☁️ CF优选-33
+  - ☁️ CF优选-34
+  - ☁️ CF优选-35
+  - ☁️ CF优选-36
+  - ☁️ CF优选-37
+  - ☁️ CF优选-38
+  - ☁️ CF优选-39
+  - ☁️ CF优选-40
+  - ☁️ CF优选-41
+  - ☁️ CF优选-42
+  - ☁️ CF优选-43
+  - ☁️ CF优选-44
+  - ☁️ CF优选-45
+  - ☁️ CF优选-46
+  - ☁️ CF优选-47
+  - ☁️ CF优选-48
+  - ☁️ CF优选-49
+  - ☁️ CF优选-50
+  - ☁️ CF优选-51
+  - ☁️ CF优选-52
+  - ☁️ CF优选-53
+  - ☁️ CF优选-54
+  - ☁️ CF优选-55
+  - ☁️ CF优选-56
+  - ☁️ CF优选-57
+  - ☁️ CF优选-58
+  - ☁️ CF优选-59
+  - ☁️ CF优选-60
+  - ☁️ CF优选-61
+  - ☁️ CF优选-62
+  - ☁️ CF优选-63
+  - ☁️ CF优选-64
+  - ☁️ CF优选-65
+  - ☁️ CF优选-66
+  - ☁️ CF优选-67
+  - ☁️ CF优选-68
+  - ☁️ CF优选-69
+  - ☁️ CF优选-70
+  - ☁️ CF优选-71
+  - ☁️ CF优选-72
+  - ☁️ CF优选-73
+  - ☁️ CF优选-74
+  - ☁️ CF优选-75
+  - ☁️ CF优选-76
+  - ☁️ CF优选-77
+  - ☁️ CF优选-78
+  - ☁️ CF优选-79
+  - ☁️ CF优选-80
+  - ☁️ CF优选-81
+  - ☁️ CF优选-82
+  - ☁️ CF优选-83
+  - ☁️ CF优选-84
+  - ☁️ CF优选-85
+  - ☁️ CF优选-86
+  - ☁️ CF优选-87
+  - ☁️ CF优选-88
+  - ☁️ CF优选-89
+- name: 👆 手动选择
+  type: select
+  proxies:
+  - ☁️ CF优选-1
+  - ☁️ CF优选-2
+  - ☁️ CF优选-3
+  - ☁️ CF优选-4
+  - ☁️ CF优选-5
+  - ☁️ CF优选-6
+  - ☁️ CF优选-7
+  - ☁️ CF优选-8
+  - ☁️ CF优选-9
+  - ☁️ CF优选-10
+  - ☁️ CF优选-11
+  - ☁️ CF优选-12
+  - ☁️ CF优选-13
+  - ☁️ CF优选-14
+  - ☁️ CF优选-15
+  - ☁️ CF优选-16
+  - ☁️ CF优选-17
+  - ☁️ CF优选-18
+  - ☁️ CF优选-19
+  - ☁️ CF优选-20
+  - ☁️ CF优选-21
+  - ☁️ CF优选-22
+  - ☁️ CF优选-23
+  - ☁️ CF优选-24
+  - ☁️ CF优选-25
+  - ☁️ CF优选-26
+  - ☁️ CF优选-27
+  - ☁️ CF优选-28
+  - ☁️ CF优选-29
+  - ☁️ CF优选-30
+  - ☁️ CF优选-31
+  - ☁️ CF优选-32
+  - ☁️ CF优选-33
+  - ☁️ CF优选-34
+  - ☁️ CF优选-35
+  - ☁️ CF优选-36
+  - ☁️ CF优选-37
+  - ☁️ CF优选-38
+  - ☁️ CF优选-39
+  - ☁️ CF优选-40
+  - ☁️ CF优选-41
+  - ☁️ CF优选-42
+  - ☁️ CF优选-43
+  - ☁️ CF优选-44
+  - ☁️ CF优选-45
+  - ☁️ CF优选-46
+  - ☁️ CF优选-47
+  - ☁️ CF优选-48
+  - ☁️ CF优选-49
+  - ☁️ CF优选-50
+  - ☁️ CF优选-51
+  - ☁️ CF优选-52
+  - ☁️ CF优选-53
+  - ☁️ CF优选-54
+  - ☁️ CF优选-55
+  - ☁️ CF优选-56
+  - ☁️ CF优选-57
+  - ☁️ CF优选-58
+  - ☁️ CF优选-59
+  - ☁️ CF优选-60
+  - ☁️ CF优选-61
+  - ☁️ CF优选-62
+  - ☁️ CF优选-63
+  - ☁️ CF优选-64
+  - ☁️ CF优选-65
+  - ☁️ CF优选-66
+  - ☁️ CF优选-67
+  - ☁️ CF优选-68
+  - ☁️ CF优选-69
+  - ☁️ CF优选-70
+  - ☁️ CF优选-71
+  - ☁️ CF优选-72
+  - ☁️ CF优选-73
+  - ☁️ CF优选-74
+  - ☁️ CF优选-75
+  - ☁️ CF优选-76
+  - ☁️ CF优选-77
+  - ☁️ CF优选-78
+  - ☁️ CF优选-79
+  - ☁️ CF优选-80
+  - ☁️ CF优选-81
+  - ☁️ CF优选-82
+  - ☁️ CF优选-83
+  - ☁️ CF优选-84
+  - ☁️ CF优选-85
+  - ☁️ CF优选-86
+  - ☁️ CF优选-87
+  - ☁️ CF优选-88
+  - ☁️ CF优选-89
+- name: ⛔ 广告拦截
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🚀 选择代理
+  - DIRECT
+rules:
+- DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+- DOMAIN-SUFFIX,xhscdn.com,DIRECT
+- GEOSITE,cn,DIRECT
+- GEOIP,CN,DIRECT
+- GEOSITE,category-ads-all,⛔ 广告拦截
+- MATCH,🐟 漏网之鱼
